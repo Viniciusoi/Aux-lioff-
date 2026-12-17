@@ -1,16 +1,11 @@
 {
   "name": "auxilio-vortx",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "VORTX AUXILIO by @vortxaxuilio15",
   "scripts": {
-    "build:web": "mkdir -p www && cp index.html www/index.html && mkdir -p www/assets && cp assets/1000084450.png www/assets/1000084450.png"
+    "build:web": "mkdir -p www && cp index.html www/index.html && mkdir -p www/assets && cp assets/vortx_hub-1.png www/assets/vortx_hub-1.png"
   },
-  "dependencies": {
-    "@capacitor/android": "6.1.2",
-    "@capacitor/core": "6.1.2"
-  },
-  "devDependencies": {
-    "@capacitor/cli": "6.1.2"
-  }
+  "dependencies": {"@capacitor/android":"6.1.2","@capacitor/core":"6.1.2"},
+  "devDependencies": {"@capacitor/cli":"6.1.2"}
 }
