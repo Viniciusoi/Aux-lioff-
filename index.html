@@ -6,11 +6,12 @@
 <meta name="theme-color" content="#090711">
 <meta name="application-name" content="Auxílio">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <title>Auxílio by @vortxaxuilio15</title>
 <style>
 :root{color-scheme:dark;--bg:#090711;--purple:#9b5cff;--muted:#aaa1bc;--line:#302641}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#382052 0,transparent 48%),var(--bg);color:#f7f2ff;font:15px Inter,system-ui,Arial,sans-serif;display:grid;place-items:center;padding:22px}
-.shell{width:min(100%,440px)}.brand{text-align:center;margin:8px 0 24px}.brand-mark{width:58px;height:58px;margin:auto auto 12px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#a65cff,#e45bd5);font-size:27px;font-weight:900;box-shadow:0 8px 35px #9b5cff55}.brand h1{font-size:22px;margin:0}.brand p{color:var(--muted);margin:6px 0}
+.shell{width:min(100%,440px)}.brand{text-align:center;margin:8px 0 24px}.brand-mark{width:104px;height:104px;margin:auto auto 12px;display:block;object-fit:cover;border-radius:24px;box-shadow:0 8px 35px #ff174455}.brand h1{font-size:22px;margin:0}.brand p{color:var(--muted);margin:6px 0}
 .card{background:linear-gradient(160deg,#191326,#100d19);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0008}.eyebrow{font-size:11px;letter-spacing:2px;color:#c49aff;font-weight:800}
 label{display:block;color:#d8cde8;font-size:12px;margin:14px 0 7px}input[type=text]{width:100%;background:#0d0a14;border:1px solid #3b2e4f;border-radius:11px;padding:14px;color:white;font-size:14px;outline:none}input[type=text]:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff22}
 button{border:0;border-radius:11px;padding:13px 15px;background:linear-gradient(100deg,#8e4df0,#c04fe2);color:white;font-weight:800;cursor:pointer}button:active{transform:scale(.98)}button:focus-visible{outline:2px solid white;outline-offset:3px}.primary{width:100%;margin-top:17px}.status{font-size:12px;margin-top:12px;min-height:18px;color:#ff9baf}.status.ok{color:#63dfa5}
@@ -23,7 +24,7 @@ button{border:0;border-radius:11px;padding:13px 15px;background:linear-gradient(
 </head>
 <body>
 <main class="shell">
-<header class="brand"><div class="brand-mark">V</div><h1>Auxílio <span style="color:#c184ff">by @vortxaxuilio15</span></h1><p>Painel principal</p></header>
+<header class="brand"><img class="brand-mark" src="assets/icon.svg" alt="VORTX HUB"><h1>Auxílio <span style="color:#c184ff">by @vortxaxuilio15</span></h1><p>Painel principal</p></header>
 <section class="card" id="login">
 <div class="eyebrow">ÁREA DE ACESSO</div>
 <label for="key">Sua key</label>
