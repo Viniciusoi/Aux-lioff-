@@ -49,6 +49,9 @@ jobs:
       - name: Sync Android project
         run: npx cap sync android
 
+      - name: Add Free Fire launcher and informational floating bubble
+        run: node scripts/patch-android-native.js
+
       - name: Apply VORTX launcher icon
         run: node scripts/generate-icons.js
 
