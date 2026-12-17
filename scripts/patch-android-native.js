@@ -93,6 +93,14 @@ public class VortxNativeBridge {
     }
 
     @JavascriptInterface
+    public void requestUninstall() {
+        activity.runOnUiThread(() -> {
+            Intent intent = new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + activity.getPackageName()));
+            activity.startActivity(intent);
+        });
+    }
+
+    @JavascriptInterface
     public void hideBubble() {
         activity.runOnUiThread(() -> {
             Intent intent = new Intent(activity, VortxFloatingService.class);
@@ -117,6 +125,8 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Button;
+import android.widget.CheckBox;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -124,90 +134,31 @@ import android.graphics.drawable.GradientDrawable;
 public class VortxFloatingService extends Service {
     public static final String ACTION_SHOW = "com.vortxaxuilio15.auxilio.SHOW_BUBBLE";
     public static final String ACTION_HIDE = "com.vortxaxuilio15.auxilio.HIDE_BUBBLE";
-    private WindowManager windowManager;
-    private View bubbleView;
-    private boolean expanded = false;
+    private WindowManager wm;
+    private View currentView;
     private WindowManager.LayoutParams params;
+    private boolean[] states = {true, true, false};
+    private String[] labels = {"Ativar painel", "Mostrar círculo FOV", "Indicador de status"};
+    @Override public void onCreate(){super.onCreate();wm=(WindowManager)getSystemService(WINDOW_SERVICE);}
+    @Override public int onStartCommand(Intent i,int f,int id){if(i!=null&&ACTION_HIDE.equals(i.getAction())){removePanel();stopSelf();}else showBubble();return START_NOT_STICKY;}
+    private int dp(int v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
+    private GradientDrawable bg(int c,int r){GradientDrawable d=new GradientDrawable();d.setColor(c);d.setCornerRadius(dp(r));d.setStroke(dp(1),Color.rgb(255,35,75));return d;}
+    private WindowManager.LayoutParams lp(int w,int h){return new WindowManager.LayoutParams(w,h,Build.VERSION.SDK_INT>=26?WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY:WindowManager.LayoutParams.TYPE_PHONE,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT);}
+    private TextView txt(String s,int z,boolean bold){TextView t=new TextView(this);t.setText(s);t.setTextColor(Color.WHITE);t.setTextSize(z);if(bold)t.setTypeface(null,Typeface.BOLD);return t;}
+    private void showBubble(){if(currentView!=null)return;TextView b=txt("V",20,true);b.setGravity(Gravity.CENTER);b.setBackground(bg(Color.rgb(24,10,18),50));params=lp(dp(54),dp(54));params.gravity=Gravity.TOP|Gravity.END;params.x=dp(12);params.y=dp(180);
+      b.setOnTouchListener(new View.OnTouchListener(){int sx,sy;float dx,dy;boolean moved;public boolean onTouch(View v,MotionEvent e){switch(e.getAction()){case MotionEvent.ACTION_DOWN:sx=params.x;sy=params.y;dx=e.getRawX();dy=e.getRawY();moved=false;return true;case MotionEvent.ACTION_MOVE:int x=(int)(e.getRawX()-dx),y=(int)(e.getRawY()-dy);if(Math.abs(x)>8||Math.abs(y)>8)moved=true;if(moved){params.x=Math.max(0,sx-x);params.y=Math.max(0,sy+y);wm.updateViewLayout(currentView,params);}return true;case MotionEvent.ACTION_UP:if(!moved)openPanel();return true;}return false;}});
+      currentView=b;wm.addView(currentView,params);}
+    private void openPanel(){if(currentView!=null)wm.removeView(currentView);LinearLayout p=new LinearLayout(this);p.setOrientation(LinearLayout.VERTICAL);p.setPadding(dp(14),dp(12),dp(14),dp(12));p.setBackground(bg(Color.rgb(18,12,25),18));p.addView(txt("VORTX AUXILIO",15,true));p.addView(txt("CONTROLES VISUAIS",10,true));
+      for(int i=0;i<labels.length;i++){final int n=i;CheckBox c=new CheckBox(this);c.setText(labels[i]);c.setTextColor(Color.WHITE);c.setTextSize(12);c.setChecked(states[i]);c.setOnCheckedChangeListener((v,on)->states[n]=on);p.addView(c);}
+      TextView note=txt("Controles apenas visuais; não modificam o jogo.",10,false);note.setTextColor(Color.LTGRAY);p.addView(note);
+      Button min=new Button(this);min.setText("MINIMIZAR");min.setOnClickListener(v->collapse());p.addView(min);
+      Button close=new Button(this);close.setText("DESATIVAR BOLINHA");close.setOnClickListener(v->{removePanel();stopSelf();});p.addView(close);
+      currentView=p;params.width=dp(245);params.height=WindowManager.LayoutParams.WRAP_CONTENT;wm.addView(currentView,params);}
+    private void collapse(){if(currentView!=null)wm.removeView(currentView);currentView=null;showBubble();}
+    private void removePanel(){if(currentView!=null){try{wm.removeView(currentView);}catch(Exception ignored){}currentView=null;}}
+    @Override public void onDestroy(){removePanel();super.onDestroy();}
+    @Override public IBinder onBind(Intent i){return null;}
+}`;
 
-    @Override public void onCreate() { super.onCreate(); windowManager = (WindowManager)getSystemService(WINDOW_SERVICE); }
-
-    @Override public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent != null && ACTION_HIDE.equals(intent.getAction())) { removeBubble(); stopSelf(); }
-        else { showBubble(); }
-        return START_NOT_STICKY;
-    }
-
-    private GradientDrawable shape(int color, int radius) {
-        GradientDrawable d = new GradientDrawable(); d.setColor(color); d.setCornerRadius(radius); d.setStroke(2, Color.rgb(255, 35, 75)); return d;
-    }
-
-    private void showBubble() {
-        if (bubbleView != null) return;
-        TextView bubble = new TextView(this);
-        bubble.setText("V");
-        bubble.setTextColor(Color.WHITE);
-        bubble.setTextSize(20);
-        bubble.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        bubble.setGravity(Gravity.CENTER);
-        bubble.setBackground(shape(Color.rgb(24, 10, 18), 100));
-        bubble.setElevation(12);
-        params = new WindowManager.LayoutParams(
-            dp(54), dp(54),
-            Build.VERSION.SDK_INT >= 26 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-            PixelFormat.TRANSLUCENT
-        );
-        params.gravity = Gravity.TOP | Gravity.END;
-        params.x = dp(12); params.y = dp(180);
-        bubble.setOnTouchListener(new View.OnTouchListener() {
-            private int startX, startY; private float downX, downY; private boolean moved;
-            @Override public boolean onTouch(View v, MotionEvent e) {
-                switch (e.getAction()) {
-                    case MotionEvent.ACTION_DOWN:
-                        startX = params.x; startY = params.y; downX = e.getRawX(); downY = e.getRawY(); moved = false; return true;
-                    case MotionEvent.ACTION_MOVE:
-                        int dx = (int)(e.getRawX() - downX), dy = (int)(e.getRawY() - downY);
-                        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
-                        if (moved) { params.x = Math.max(0, startX - dx); params.y = Math.max(0, startY + dy); windowManager.updateViewLayout(bubbleView, params); }
-                        return true;
-                    case MotionEvent.ACTION_UP:
-                        if (!moved) toggleInfo();
-                        return true;
-                }
-                return false;
-            }
-        });
-        bubbleView = bubble;
-        windowManager.addView(bubbleView, params);
-    }
-
-    private void toggleInfo() {
-        if (bubbleView == null) return;
-        if (!expanded) {
-            LinearLayout panel = new LinearLayout(this);
-            panel.setOrientation(LinearLayout.VERTICAL);
-            panel.setPadding(dp(14), dp(10), dp(14), dp(10));
-            panel.setBackground(shape(Color.rgb(18, 12, 25), dp(16)));
-            TextView title = new TextView(this); title.setText("VORTX AUXILIO"); title.setTextColor(Color.WHITE); title.setTextSize(14); title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-            TextView note = new TextView(this); note.setText("Atalho informativo ativo. Não altera nem controla o Free Fire.\nToque aqui para recolher."); note.setTextColor(Color.LTGRAY); note.setTextSize(11); note.setPadding(0, dp(6), 0, 0);
-            panel.addView(title); panel.addView(note); panel.setOnClickListener(v -> toggleInfo());
-            windowManager.removeView(bubbleView);
-            bubbleView = panel;
-            params.width = dp(220); params.height = WindowManager.LayoutParams.WRAP_CONTENT;
-            windowManager.addView(bubbleView, params);
-            expanded = true;
-        } else {
-            windowManager.removeView(bubbleView);
-            bubbleView = null; expanded = false;
-            showBubble();
-        }
-    }
-
-    private int dp(int value) { return (int)(value * getResources().getDisplayMetrics().density + 0.5f); }
-    private void removeBubble() { if (bubbleView != null) { try { windowManager.removeView(bubbleView); } catch (Exception ignored) {} bubbleView = null; } expanded = false; }
-    @Override public void onDestroy() { removeBubble(); super.onDestroy(); }
-    @Override public IBinder onBind(Intent intent) { return null; }
-}
-`;
 fs.writeFileSync(path.join(javaRoot, 'VortxFloatingService.java'), service);
 console.log('Added Free Fire launcher and non-interactive informational floating bubble.');
