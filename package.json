@@ -4,7 +4,7 @@
   "private": true,
   "description": "VORTX AUXILIO by @vortxaxuilio15",
   "scripts": {
-    "build:web": "mkdir -p www && cp index.html www/index.html && mkdir -p www/assets && cp assets/vortx-logo.png www/assets/vortx-logo.png"
+    "build:web": "mkdir -p www && cp index.html www/index.html && mkdir -p www/assets && cp assets/1000084450.png www/assets/1000084450.png"
   },
   "dependencies": {
     "@capacitor/android": "6.1.2",
