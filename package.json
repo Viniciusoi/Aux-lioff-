@@ -1,10 +1,10 @@
 {
   "name": "auxilio-vortx",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Auxílio by @vortxaxuilio15",
   "scripts": {
-    "build:web": "mkdir -p www && cp index.html www/index.html"
+    "build:web": "mkdir -p www && cp index.html www/index.html && mkdir -p www/assets && cp assets/icon.svg www/assets/icon.svg"
   },
   "dependencies": {
     "@capacitor/android": "6.1.2",
