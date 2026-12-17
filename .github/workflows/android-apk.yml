@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'assets/**'
+      - 'scripts/**'
       - 'package.json'
       - 'package-lock.json'
       - 'capacitor.config.json'
@@ -35,6 +37,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install image tooling
+        run: npm install --no-save sharp
+
       - name: Prepare web app
         run: npm run build:web
 
@@ -43,6 +48,9 @@ jobs:
 
       - name: Sync Android project
         run: npx cap sync android
+
+      - name: Apply VORTX launcher icon
+        run: node scripts/generate-icons.js
 
       - name: Build debug APK
         working-directory: android
@@ -53,7 +61,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Auxilio-Android-APK
+          name: Auxilio-VORTX-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
