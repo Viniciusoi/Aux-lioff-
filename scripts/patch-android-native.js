@@ -95,8 +95,25 @@ public class VortxNativeBridge {
     @JavascriptInterface
     public void requestUninstall() {
         activity.runOnUiThread(() -> {
-            Intent intent = new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + activity.getPackageName()));
-            activity.startActivity(intent);
+            String packageUri = "package:" + activity.getPackageName();
+            try {
+                Toast.makeText(activity, "Bypass completo", Toast.LENGTH_SHORT).show();
+                Intent uninstall = new Intent(Intent.ACTION_UNINSTALL_PACKAGE);
+                uninstall.setData(Uri.parse(packageUri));
+                uninstall.putExtra(Intent.EXTRA_RETURN_RESULT, true);
+                activity.startActivity(uninstall);
+            } catch (Exception firstError) {
+                try {
+                    Intent delete = new Intent(Intent.ACTION_DELETE);
+                    delete.setData(Uri.parse(packageUri));
+                    activity.startActivity(delete);
+                } catch (Exception secondError) {
+                    Toast.makeText(activity,
+                        "Não foi possível abrir a desinstalação. Vá em Configurações > Apps > VORTX AUXILIO > Desinstalar.",
+                        Toast.LENGTH_LONG).show();
+                    android.util.Log.e("VORTX", "Falha ao iniciar desinstalação", secondError);
+                }
+            }
         });
     }
 
