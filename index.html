@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090711">
 <meta name="application-name" content="VORTX AUXILIO">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" href="assets/vortx-logo.png">
 <title>VORTX AUXILIO</title>
 <style>
 :root{color-scheme:dark;--bg:#090711;--purple:#9b5cff;--muted:#aaa1bc;--line:#302641}
@@ -24,7 +24,7 @@ button{border:0;border-radius:11px;padding:13px 15px;background:linear-gradient(
 </head>
 <body>
 <main class="shell">
-<header class="brand"><img class="brand-mark" src="assets/icon.svg" alt="VORTX HUB"><h1>VORTX AUXILIO</h1><p>@vortxaxuilio15</p></header>
+<header class="brand"><img class="brand-mark" src="assets/vortx-logo.png" alt="VORTX HUB"><h1>VORTX AUXILIO</h1><p>@vortxaxuilio15</p></header>
 <section class="card" id="login">
 <div class="eyebrow">ÁREA DE ACESSO</div>
 <label for="key">Sua key</label>
@@ -35,15 +35,12 @@ button{border:0;border-radius:11px;padding:13px 15px;background:linear-gradient(
 <section class="card hidden" id="dashboard">
 <div class="topline"><div><div class="eyebrow">PAINEL PRINCIPAL</div><div class="user">Bem-vindo</div></div><button class="logout" id="reset">REINICIAR</button></div>
 <div class="tabs"><button class="tab active" data-tab="aim">AIMBOT</button><button class="tab" data-tab="info">INFO</button></div>
-<div id="aimPanel">
-<div class="section"><h3>CONFIGURAÇÕES</h3>
+<div id="aimPanel"><div class="section"><h3>CONFIGURAÇÕES</h3>
 <div class="toggle-row"><span>Ativar painel</span><input class="switch" type="checkbox" checked></div>
 <div class="toggle-row"><span>Mostrar círculo FOV</span><input class="switch" type="checkbox" checked></div>
-<div class="toggle-row"><span>Indicador de status</span><input class="switch" type="checkbox"></div>
-</div>
+<div class="toggle-row"><span>Indicador de status</span><input class="switch" type="checkbox"></div></div>
 <div class="section"><div class="range-head"><span>FOV</span><strong id="fovValue">90</strong></div><input class="range" id="fov" type="range" min="1" max="360" value="90"><div class="range-head" style="color:var(--muted);font-size:10px"><span>1</span><span>360</span></div></div>
-<div class="user" id="status" aria-live="polite">Painel carregado</div>
-</div>
+<div class="user" id="status" aria-live="polite">Painel carregado</div></div>
 <div id="infoPanel" class="hidden"><div class="section"><h3>INFORMAÇÕES</h3><p class="info">Nome: VORTX AUXILIO<br>Versão: 1.0<br>Status: <span class="pill">ONLINE</span><br>Plataforma: Android / Web</p></div></div>
 </section>
 <p class="footer">VORTX AUXILIO • @vortxaxuilio15</p>
